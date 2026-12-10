@@ -97,7 +97,7 @@ def studylog_csrf_token():
 
 @app.before_request
 def studylog_require_unlock():
-    if request.endpoint == "static":
+    if request.endpoint in {"static", "studylog_privacy"}:
         return None
     if not studylog_auth_ready():
         return render_template("login.html", configured=False,
@@ -152,6 +152,11 @@ def studylog_login():
     if retry_after:
         response.headers["Retry-After"] = str(retry_after)
     return response
+
+
+@app.route("/privacy")
+def studylog_privacy():
+    return render_template("privacy.html")
 
 
 @app.route("/admin/login", methods=["GET", "POST"])
